@@ -8,6 +8,8 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { AnonymizedText } from "@/components/ui/anonymized-text";
 import { Mail, Phone, Inbox, Briefcase, ChevronRight, Activity } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function CampaignsView() {
   const [selectedCampaign, setSelectedCampaign] = useState<typeof campaigns[0] | null>(null);
@@ -25,6 +27,11 @@ export default function CampaignsView() {
           <h1 className="text-2xl font-mono uppercase tracking-widest text-foreground font-semibold">Campaign Operations</h1>
           <p className="text-sm text-muted-foreground mt-1">Multi-channel orchestration and sequence tracking</p>
         </div>
+        <Link href="/campaigns/create">
+          <Button variant="outline" className="font-mono uppercase text-xs tracking-wider bg-black/50 border-border hover:bg-white/5 text-foreground px-6">
+            Create Campaign
+          </Button>
+        </Link>
       </div>
 
       <Card className="bg-card border-border border">
