@@ -9,7 +9,8 @@ import {
   Inbox, 
   Calendar, 
   Mailbox,
-  Radio
+  Radio,
+  LogOut
 } from "lucide-react";
 import { 
   Tooltip,
@@ -65,7 +66,16 @@ export function Sidebar() {
         </div>
       </TooltipProvider>
 
-      <div className="mt-auto">
+      <div className="mt-auto flex flex-col gap-4 items-center mb-4">
+        <Tooltip>
+          <a
+            href="/api/sign-out"
+            className="p-3 rounded-md transition-colors text-muted-foreground hover:text-red-400 hover:bg-white/5"
+            title="Sign Out"
+          >
+            <LogOut className="w-5 h-5" />
+          </a>
+        </Tooltip>
         <div className="w-8 h-8 rounded-full bg-border flex items-center justify-center text-xs font-mono text-muted-foreground">
           OP
         </div>

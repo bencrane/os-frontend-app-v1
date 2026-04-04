@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { cookies } from "next/headers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,11 +21,14 @@ export const metadata: Metadata = {
   description: "Outbound Solutions Internal Operations",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const isSignedIn = cookieStore.get("auth-token")?.value === "testing123!";
+
   return (
     <html
       lang="en"
@@ -32,9 +36,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <TooltipProvider>
-          <DashboardLayout>
-            {children}
-          </DashboardLayout>
+          {isSignedIn ? (
+            <DashboardLayout>{children}</DashboardLayout>
+          ) : (
+            children
+          )}
         </TooltipProvider>
         <Toaster />
       </body>
