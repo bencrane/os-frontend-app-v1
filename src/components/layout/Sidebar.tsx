@@ -10,7 +10,8 @@ import {
   Calendar, 
   Mailbox,
   Radio,
-  LogOut
+  LogOut,
+  Target
 } from "lucide-react";
 import { 
   Tooltip,
@@ -21,6 +22,7 @@ import {
 
 const navItems = [
   { name: "Command Center", href: "/", icon: Activity },
+  { name: "Prospect Intel", href: "/prospect-intelligence", icon: Target },
   { name: "Audiences", href: "/audiences", icon: Users },
   { name: "Campaigns", href: "/campaigns", icon: Send },
   { name: "Signal Feed", href: "/signals", icon: Radio },

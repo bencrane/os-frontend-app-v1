@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
 import { CampaignState, initialCampaignState } from "./types";
@@ -12,10 +12,28 @@ import { Phase3Channels } from "./components/Phase3Channels";
 import { Phase4Content } from "./components/Phase4Content";
 import { Phase5Review } from "./components/Phase5Review";
 
-export default function CreateCampaignPage() {
+function ConfiguratorForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [state, setState] = useState<CampaignState>(initialCampaignState);
+
+  useEffect(() => {
+    const intent = searchParams.get("demo_intent");
+    const count = searchParams.get("count");
+    if (intent) {
+      const baseName = intent.split(".")[0];
+      const companyName = baseName.charAt(0).toUpperCase() + baseName.slice(1);
+      
+      setState((prev) => ({
+        ...prev,
+        name: `${companyName} — SBC 2025 Tier Outreach`,
+        vertical: "SaaS",
+        audienceType: "existing",
+        targetDescription: `Targeting ${count ? (+count).toLocaleString() : ""} prospective contacts from the SBC 2025 pipeline for ${companyName}.`,
+      }));
+    }
+  }, [searchParams]);
 
   const updateState = (updates: Partial<CampaignState>) => {
     setState((prev) => ({ ...prev, ...updates }));
@@ -76,3 +94,12 @@ export default function CreateCampaignPage() {
     </div>
   );
 }
+
+export default function CreateCampaignPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-muted-foreground font-mono">Initializing System...</div>}>
+      <ConfiguratorForm />
+    </Suspense>
+  );
+}
+
